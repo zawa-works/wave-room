@@ -110,25 +110,22 @@ h1 span { color: var(--pink); margin-left: .035em; }
 .view:active { cursor: grabbing; }
 .view:focus-visible { outline-offset: -4px; }
 .view canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
-.stagecontrols { position: absolute; z-index: 2; top: 9px; left: 9px; right: 9px; display: flex; justify-content: space-between; pointer-events: none; }
-.stagepill {
+.fullscreenbutton {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  right: 9px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 1px solid #fff8;
   background: #3d244bd6;
   color: #fff;
-  border-radius: 50px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  align-self: start;
-  padding: 0 13px;
-  font-size: 11px;
-  line-height: 1;
-  font-weight: 750;
+  border-radius: 50%;
 }
-.stagepill i, .status i, .preview i { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #a897ab; }
-.stagepill[data-ready] i { background: #ffb8d4; box-shadow: 0 0 10px #ffbada; }
-.square { min-width: 44px; min-height: 44px; justify-content: center; padding: 0; pointer-events: auto; }
+.status i, .preview i { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #a897ab; }
 .viewhint {
   position: absolute;
   z-index: 2;
@@ -190,7 +187,7 @@ h1 span { color: var(--pink); margin-left: .035em; }
   padding: 3px 5px;
   background: #321d44df;
 }
-.previewstatus { display: none; }
+.exitfullscreen { display: none; }
 .preview i { width: 5px; height: 5px; background: #a5edcb; }
 .controls { display: grid; gap: 12px; padding: 13px; min-height: 91px; }
 .status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; margin: 0 0 4px; }
@@ -264,10 +261,8 @@ html:has(.stage[data-expanded]) { overflow: hidden; }
   max-width: 54dvh;
   margin-inline: auto;
 }
-.stage:is(:fullscreen, [data-expanded]) .stagecontrols {
-  top: max(9px, env(safe-area-inset-top));
-  left: max(9px, env(safe-area-inset-left));
-  right: max(9px, env(safe-area-inset-right));
+.stage:is(:fullscreen, [data-expanded]) :is(.fullscreenbutton, .viewhint, .previewlabel, .stageerror) {
+  display: none;
 }
 .stage:is(:fullscreen, [data-expanded]) .preview {
   position: relative;
@@ -281,14 +276,16 @@ html:has(.stage[data-expanded]) { overflow: hidden; }
   box-shadow: none;
   background: #20132b;
 }
-.stage:is(:fullscreen, [data-expanded]) .previewlabel { top: 10px; left: 10px; }
 .stage:is(:fullscreen, [data-expanded]) .preview video { position: absolute; inset: 0; }
-.preview:not([data-live]) :is(video, .previewlabel) { visibility: hidden; }
-.stage:is(:fullscreen, [data-expanded]) .preview:not([data-live]) .previewstatus {
+.preview:not([data-live]) video { visibility: hidden; }
+.stage:is(:fullscreen, [data-expanded]) .exitfullscreen {
   display: block;
-  margin: 16px;
-  text-align: center;
-  font-size: 14px;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline-offset: -5px;
 }
 @media (orientation: landscape) {
   .stage:is(:fullscreen, [data-expanded]) .preview video { object-fit: contain; }

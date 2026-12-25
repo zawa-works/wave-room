@@ -3,16 +3,15 @@
 (() => {
   const view = document.querySelector('#view');
   const stageBox = document.querySelector('#stage');
-  const cast = document.querySelector('#cast');
   const demo = document.querySelector('#demo');
   const cameraButton = document.querySelector('#camera');
   const cameraText = document.querySelector('#cameratext');
   const sound = document.querySelector('#sound');
   const soundText = document.querySelector('#soundtext');
   const preview = document.querySelector('#preview');
-  const previewStatus = document.querySelector('#previewstatus');
   const video = document.querySelector('#video');
   const fullscreen = document.querySelector('#fullscreen');
+  const exitFullscreen = document.querySelector('#exitfullscreen');
   const outsideStage = document.querySelectorAll('.top, .intro, .controls, footer');
   const status = document.querySelector('#status');
   const hint = document.querySelector('#hint');
@@ -62,7 +61,6 @@
     cameraButton.setAttribute('aria-pressed', String(camera.active));
     cameraText.textContent = camera.active ? 'カメラを停止' : 'カメラを起動';
     preview.toggleAttribute('data-live', Boolean(video.srcObject));
-    previewStatus.textContent = messages[next === 'hand' ? 'ready' : next][1];
     updateReaction();
   }
 
@@ -180,29 +178,19 @@
     updateSoundButton();
   });
 
-  function updateFullscreenButton() {
+  function focusFullscreenControl() {
     const expanded = document.fullscreenElement === stageBox || stageBox.hasAttribute('data-expanded');
-    const label = expanded ? '全画面表示を終了' : '全画面表示';
-    fullscreen.setAttribute('aria-label', label);
-    fullscreen.title = label;
+    const control = expanded ? exitFullscreen : fullscreen;
+    control.focus({ preventScroll: true });
   }
 
   function setExpanded(expanded) {
     stageBox.toggleAttribute('data-expanded', expanded);
     outsideStage.forEach((element) => { element.inert = expanded; });
-    updateFullscreenButton();
-    fullscreen.focus({ preventScroll: true });
+    focusFullscreenControl();
   }
 
   fullscreen.addEventListener('click', async () => {
-    if (stageBox.hasAttribute('data-expanded')) {
-      setExpanded(false);
-      return;
-    }
-    if (document.fullscreenElement === stageBox) {
-      await document.exitFullscreen();
-      return;
-    }
     unlockAudio();
     if (document.fullscreenEnabled && stageBox.requestFullscreen) {
       try {
@@ -214,7 +202,13 @@
     }
     setExpanded(true);
   });
-  document.addEventListener('fullscreenchange', updateFullscreenButton);
+  exitFullscreen.addEventListener('click', () => {
+    if (stageBox.hasAttribute('data-expanded')) setExpanded(false);
+    else if (document.fullscreenElement === stageBox) {
+      document.exitFullscreen().catch((error) => console.warn('Could not exit fullscreen.', error));
+    }
+  });
+  document.addEventListener('fullscreenchange', focusFullscreenControl);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && stageBox.hasAttribute('data-expanded')) setExpanded(false);
   });
@@ -232,7 +226,6 @@
     stageError.hidden = false;
     if (!count) {
       camera.stop();
-      cast.lastElementChild.textContent = 'ルームを開けません';
       cameraButton.disabled = true;
     }
   }
@@ -244,14 +237,11 @@
   try {
     stage = createWaveStage(view, (loaded) => {
       count = loaded;
-      cast.lastElementChild.textContent = loaded === 4 ? 'アバター 4人' : '読み込み中 ' + loaded + ' / 4';
-      if (loaded === 4) cast.dataset.ready = '';
     });
     stage.ready.then((results) => {
       const errors = results.filter((result) => result.status === 'rejected');
       if (errors.length) {
         errors.forEach((result) => console.warn('Could not load avatar.', result.reason));
-        if (count) cast.lastElementChild.textContent = 'アバター ' + count + '人';
         showError(count ? '一部のアバターを読み込めませんでした。' : 'アバターを読み込めませんでした。ページを再読み込みしてください。');
       }
       demo.disabled = !count;

@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#fbf7f2">
   <title>モテモテ！ | Wave Room</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%2710%27 fill=%27%23ad2459%27/%3E%3Cpath d=%27M20 31S8 24 8 16c0-6 7-8 12-3 5-5 12-3 12 3 0 8-12 15-12 15Z%27 fill=%27white%27/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="Style.css?v=split-screen">
+  <link rel="stylesheet" href="Style.css?v=clean-fullscreen">
   <script defer src="Library.js"></script>
   <script defer src="HandVision/Tracker.js"></script>
   <script defer src="Vision.js?v=split-screen"></script>
   <script defer src="Stage.js?v=split-screen"></script>
-  <script defer src="App.js?v=split-screen"></script>
+  <script defer src="App.js?v=clean-fullscreen"></script>
 </head>
 <body>
   <header class="top">
@@ -56,12 +56,9 @@
             </g>
           </svg>
           <div id="view" class="view" tabindex="0" role="group" aria-label="アバターの視点" aria-describedby="lookhint"></div>
-          <div class="stagecontrols">
-            <span class="stagepill" id="cast"><i></i><span>アバター準備中</span></span>
-            <button type="button" class="stagepill square" id="fullscreen" aria-label="全画面表示" title="全画面表示">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
-            </button>
-          </div>
+          <button type="button" class="fullscreenbutton" id="fullscreen" aria-label="全画面表示" title="全画面表示。カメラ映像をタップして終了">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+          </button>
           <div class="reaction" id="reaction" aria-hidden="true">
             <span class="burst burstleft">♥</span><span class="burst burstright">✦</span>
             <span class="shout">キャーッ！</span>
@@ -76,7 +73,7 @@
         <div class="preview" id="preview">
           <video id="video" autoplay muted playsinline aria-label="カメラのプレビュー"></video>
           <span class="previewlabel"><i></i>カメラ</span>
-          <p id="previewstatus" class="previewstatus">カメラはオフ</p>
+          <button type="button" class="exitfullscreen" id="exitfullscreen" aria-label="全画面表示を終了"></button>
         </div>
       </div>
       <div class="controls">
