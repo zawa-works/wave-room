@@ -20,6 +20,8 @@ Finderで `Start.command` をダブルクリックすると、ローカルサー
 
 PCでもスマートフォンと同じ縦長レイアウトです。**歓声を試す** でカメラを使わず同じ反応を体験できます。ヘッダーに **音声を有効にする** と表示されたら、押すと歓声が聞こえます。同じボタンで消音できます。
 
+ステージ右上の全画面ボタンを押すと、上半分にアバター、下半分にカメラ映像が表示されます。
+
 指定の4体のVRMは `Models` に収録しています。歓声は「黄色い悲鳴.mp3」の声が続いている部分をクロスフェードでつないだループです。手の認識に必要なファイルも同梱しています。カメラ映像はブラウザー内で処理し、サーバーへ送信しません。カメラを利用するページには localhost または HTTPS が必要です。
 
 3D表示に [three-vrm](https://github.com/pixiv/three-vrm)、手の認識に [MediaPipe Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web) を使用しています。

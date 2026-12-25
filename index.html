@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#fbf7f2">
   <title>モテモテ！ | Wave Room</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%2710%27 fill=%27%23ad2459%27/%3E%3Cpath d=%27M20 31S8 24 8 16c0-6 7-8 12-3 5-5 12-3 12 3 0 8-12 15-12 15Z%27 fill=%27white%27/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="Style.css?v=shout-size">
+  <link rel="stylesheet" href="Style.css?v=split-screen">
   <script defer src="Library.js"></script>
   <script defer src="HandVision/Tracker.js"></script>
-  <script defer src="Vision.js?v=continuous"></script>
-  <script defer src="Stage.js?v=close-up"></script>
-  <script defer src="App.js?v=portrait"></script>
+  <script defer src="Vision.js?v=split-screen"></script>
+  <script defer src="Stage.js?v=split-screen"></script>
+  <script defer src="App.js?v=split-screen"></script>
 </head>
 <body>
   <header class="top">
@@ -33,48 +33,51 @@
     </section>
     <section class="experience" aria-label="アバター体験">
       <div id="stage" class="stage">
-        <svg class="scenery" viewBox="0 0 1000 530" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="arch" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff5fc" stop-opacity=".84"/><stop offset="1" stop-color="#efddff" stop-opacity=".08"/></linearGradient>
-            <linearGradient id="ray" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#ffb7df" stop-opacity="0"/></linearGradient>
-            <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".30"/></pattern>
-            <radialGradient id="halo"><stop stop-color="#ffe8ec" stop-opacity=".85"/><stop offset="1" stop-color="#ffe8ec" stop-opacity="0"/></radialGradient>
-          </defs>
-          <rect width="1000" height="530" fill="url(#dots)"/>
-          <ellipse cx="500" cy="205" rx="345" ry="245" fill="url(#halo)"/>
-          <path d="M0 0h165l365 530H410ZM835 0h165L594 530H469Z" fill="url(#ray)"/>
-          <g fill="none" stroke="url(#arch)">
-            <path d="M197 540V303a303 303 0 1 1 606 0v237" stroke-width="2"/>
-            <path d="M218 540V305a282 282 0 1 1 564 0v235" stroke-width="1"/>
-            <path d="M338 540V262a162 162 0 1 1 324 0v278" stroke-width="2"/>
-            <path d="M354 540V262a146 146 0 1 1 292 0v278" stroke-width="1"/>
-          </g>
-          <g fill="#fff4fd" opacity=".85">
-            <path d="M129 112q2 17 19 19-17 2-19 19-2-17-19-19 17-2 19-19ZM861 144q2 14 16 16-14 2-16 16-2-14-16-16 14-2 16-16ZM540 68q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11ZM742 91q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11Z"/>
-            <circle cx="257" cy="88" r="4"/><circle cx="316" cy="151" r="2.5"/><circle cx="666" cy="69" r="3"/><circle cx="811" cy="108" r="3"/><circle cx="109" cy="233" r="3"/>
-          </g>
-        </svg>
-        <div id="view" class="view" tabindex="0" role="group" aria-label="アバターの視点" aria-describedby="lookhint"></div>
-        <div class="stagecontrols">
-          <span class="stagepill" id="cast"><i></i><span>アバター準備中</span></span>
-          <button type="button" class="stagepill square" id="fullscreen" aria-label="全画面表示" title="全画面表示">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
-          </button>
+        <div class="avatarpanel">
+          <svg class="scenery" viewBox="0 0 1000 530" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="arch" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff5fc" stop-opacity=".84"/><stop offset="1" stop-color="#efddff" stop-opacity=".08"/></linearGradient>
+              <linearGradient id="ray" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#ffb7df" stop-opacity="0"/></linearGradient>
+              <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".30"/></pattern>
+              <radialGradient id="halo"><stop stop-color="#ffe8ec" stop-opacity=".85"/><stop offset="1" stop-color="#ffe8ec" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="1000" height="530" fill="url(#dots)"/>
+            <ellipse cx="500" cy="205" rx="345" ry="245" fill="url(#halo)"/>
+            <path d="M0 0h165l365 530H410ZM835 0h165L594 530H469Z" fill="url(#ray)"/>
+            <g fill="none" stroke="url(#arch)">
+              <path d="M197 540V303a303 303 0 1 1 606 0v237" stroke-width="2"/>
+              <path d="M218 540V305a282 282 0 1 1 564 0v235" stroke-width="1"/>
+              <path d="M338 540V262a162 162 0 1 1 324 0v278" stroke-width="2"/>
+              <path d="M354 540V262a146 146 0 1 1 292 0v278" stroke-width="1"/>
+            </g>
+            <g fill="#fff4fd" opacity=".85">
+              <path d="M129 112q2 17 19 19-17 2-19 19-2-17-19-19 17-2 19-19ZM861 144q2 14 16 16-14 2-16 16-2-14-16-16 14-2 16-16ZM540 68q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11ZM742 91q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11Z"/>
+              <circle cx="257" cy="88" r="4"/><circle cx="316" cy="151" r="2.5"/><circle cx="666" cy="69" r="3"/><circle cx="811" cy="108" r="3"/><circle cx="109" cy="233" r="3"/>
+            </g>
+          </svg>
+          <div id="view" class="view" tabindex="0" role="group" aria-label="アバターの視点" aria-describedby="lookhint"></div>
+          <div class="stagecontrols">
+            <span class="stagepill" id="cast"><i></i><span>アバター準備中</span></span>
+            <button type="button" class="stagepill square" id="fullscreen" aria-label="全画面表示" title="全画面表示">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+            </button>
+          </div>
+          <div class="reaction" id="reaction" aria-hidden="true">
+            <span class="burst burstleft">♥</span><span class="burst burstright">✦</span>
+            <span class="shout">キャーッ！</span>
+            <span class="burst burstlow">♥</span>
+          </div>
+          <div class="viewhint" id="lookhint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-12-4-4 4 4 4m8-8 4 4-4 4"/></svg>
+            ドラッグ・矢印キーで見回す
+          </div>
+          <p class="stageerror" id="stageerror" role="status" hidden></p>
         </div>
-        <div class="reaction" id="reaction" aria-hidden="true">
-          <span class="burst burstleft">♥</span><span class="burst burstright">✦</span>
-          <span class="shout">キャーッ！</span>
-          <span class="burst burstlow">♥</span>
-        </div>
-        <div class="viewhint" id="lookhint">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-12-4-4 4 4 4m8-8 4 4-4 4"/></svg>
-          ドラッグ・矢印キーで見回す
-        </div>
-        <div class="preview" id="preview" hidden>
+        <div class="preview" id="preview">
           <video id="video" autoplay muted playsinline aria-label="カメラのプレビュー"></video>
-          <span><i></i>カメラ</span>
+          <span class="previewlabel"><i></i>カメラ</span>
+          <p id="previewstatus" class="previewstatus">カメラはオフ</p>
         </div>
-        <p class="stageerror" id="stageerror" role="status" hidden></p>
       </div>
       <div class="controls">
         <div class="instructions">

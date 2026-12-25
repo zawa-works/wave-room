@@ -10,8 +10,10 @@
   const sound = document.querySelector('#sound');
   const soundText = document.querySelector('#soundtext');
   const preview = document.querySelector('#preview');
+  const previewStatus = document.querySelector('#previewstatus');
   const video = document.querySelector('#video');
   const fullscreen = document.querySelector('#fullscreen');
+  const outsideStage = document.querySelectorAll('.top, .intro, .controls, footer');
   const status = document.querySelector('#status');
   const hint = document.querySelector('#hint');
   const reaction = document.querySelector('#reaction');
@@ -59,7 +61,8 @@
     stage?.setCameraActive(camera.active);
     cameraButton.setAttribute('aria-pressed', String(camera.active));
     cameraText.textContent = camera.active ? 'カメラを停止' : 'カメラを起動';
-    preview.hidden = !video.srcObject;
+    preview.toggleAttribute('data-live', Boolean(video.srcObject));
+    previewStatus.textContent = messages[next === 'hand' ? 'ready' : next][1];
     updateReaction();
   }
 
@@ -177,15 +180,43 @@
     updateSoundButton();
   });
 
-  if (!document.fullscreenEnabled) fullscreen.hidden = true;
-  fullscreen.addEventListener('click', () => {
-    const action = document.fullscreenElement ? document.exitFullscreen() : stageBox.requestFullscreen();
-    action.catch((error) => console.warn('Fullscreen is unavailable.', error));
-  });
-  document.addEventListener('fullscreenchange', () => {
-    const label = document.fullscreenElement ? '全画面表示を終了' : '全画面表示';
+  function updateFullscreenButton() {
+    const expanded = document.fullscreenElement === stageBox || stageBox.hasAttribute('data-expanded');
+    const label = expanded ? '全画面表示を終了' : '全画面表示';
     fullscreen.setAttribute('aria-label', label);
     fullscreen.title = label;
+  }
+
+  function setExpanded(expanded) {
+    stageBox.toggleAttribute('data-expanded', expanded);
+    outsideStage.forEach((element) => { element.inert = expanded; });
+    updateFullscreenButton();
+    fullscreen.focus({ preventScroll: true });
+  }
+
+  fullscreen.addEventListener('click', async () => {
+    if (stageBox.hasAttribute('data-expanded')) {
+      setExpanded(false);
+      return;
+    }
+    if (document.fullscreenElement === stageBox) {
+      await document.exitFullscreen();
+      return;
+    }
+    unlockAudio();
+    if (document.fullscreenEnabled && stageBox.requestFullscreen) {
+      try {
+        await stageBox.requestFullscreen();
+        return;
+      } catch (error) {
+        console.warn('Using the expanded view instead of browser fullscreen.', error);
+      }
+    }
+    setExpanded(true);
+  });
+  document.addEventListener('fullscreenchange', updateFullscreenButton);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && stageBox.hasAttribute('data-expanded')) setExpanded(false);
   });
 
   window.addEventListener('pagehide', () => {

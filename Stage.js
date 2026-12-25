@@ -6,17 +6,16 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     Scene, Vector3, VRMLoaderPlugin, VRMUtils, WebGLRenderer
   } = Street3D;
   const cast = [
-    { file: 'ShortHair', angle: -26, radius: .697, height: -.035, lead: 'right' },
-    { file: 'SoftHair', angle: -9, radius: .78, height: .055, lead: 'left' },
-    { file: 'College', angle: 9, radius: .80, height: .065, lead: 'right' },
-    { file: 'Onesan', angle: 26, radius: .704, height: -.045, lead: 'left' }
+    { file: 'ShortHair', angle: -38, radius: .82, height: -.045, lead: 'right' },
+    { file: 'SoftHair', angle: -13, radius: 1.11, height: .055, lead: 'left' },
+    { file: 'College', angle: 13, radius: 1.14, height: .046, lead: 'right' },
+    { file: 'Onesan', angle: 38, radius: .84, height: -.052, lead: 'left' }
   ];
   const radians = Math.PI / 180;
   const interval = 1000 / 30;
   const cameraInterval = 1000 / 15;
   const idleInterval = 1000 / 12;
   const eyeLevel = 1.52;
-  const phoneAspect = 390 / 844;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const scene = new Scene();
   const camera = new PerspectiveCamera(55, 1, .05, 15);
@@ -52,13 +51,10 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     if (!request && visible && !document.hidden) request = requestAnimationFrame(draw);
   }
 
-  function placeAvatar(person) {
-    const { angle, radius, group, headY, height } = person;
-    // Scale depth with a tall viewport so the front pair fills the same share of its height.
-    const distance = camera.aspect < .7 ? radius * camera.aspect / phoneAspect : radius;
+  function placeAvatar(person, close) {
+    const { angle, radius, group, index, headY, height } = person;
+    const distance = radius * (close ? (index === 0 || index === 3 ? .68 : .67) : 1);
     group.position.set(Math.sin(angle) * distance, eyeLevel - headY + height, -Math.cos(angle) * distance);
-    group.updateMatrixWorld(true);
-    person.model.springBoneManager?.reset();
   }
 
   function resizeView() {
@@ -66,14 +62,17 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     const height = view.clientHeight;
     if (!width || !height) return;
     camera.aspect = width / height;
-    const verticalFov = 2 * Math.atan(Math.tan(41 * radians) / camera.aspect) / radians;
-    camera.fov = Math.max(55, verticalFov);
-    // Shift the framing upward without tilting the camera or changing the models' proportions.
-    const frameOffset = camera.aspect < .7 ? .30 : Math.max(.12, .37 - .17 * camera.aspect);
-    camera.setViewOffset(width, height, 0, height * frameOffset, width, height);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, camera.aspect < 1.36 ? 1.4 : 1.6));
+    const close = camera.aspect < 1.36;
+    const horizontalFov = (close ? 109 : 99) * radians;
+    camera.fov = 2 * Math.atan(Math.tan(horizontalFov / 2) / camera.aspect) / radians;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, close ? 1.4 : 1.6));
     renderer.setSize(width, height, false);
-    lineup.forEach(placeAvatar);
+    lineup.forEach((person) => {
+      placeAvatar(person, close);
+      person.group.updateMatrixWorld(true);
+      person.model.springBoneManager?.reset();
+    });
     resize = false;
   }
 
@@ -208,8 +207,10 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     group.add(model.scene);
     group.rotation.y = -angle;
     const person = { ...config, index, angle, group, model, bones, arm, headY };
+    placeAvatar(person, camera.aspect < 1.36);
     scene.add(group);
-    placeAvatar(person);
+    group.updateMatrixWorld(true);
+    model.springBoneManager?.reset();
     lineup.push(person);
     onCount(lineup.length);
     requestDraw();

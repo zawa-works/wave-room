@@ -86,17 +86,17 @@ h1 {
 h1 span { color: var(--pink); margin-left: .035em; }
 .intro p { margin: 9px 0 1px; font-size: 12px; color: var(--muted); font-weight: 600; line-height: 1.5; }
 .experience { border: 1px solid var(--line); border-radius: 20px; background: #fffbf9; overflow: hidden; }
-.stage {
+.stage { position: relative; color: white; }
+.avatarpanel {
   aspect-ratio: 1.08;
   min-height: 315px;
   container-type: inline-size;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: white;
   background: radial-gradient(ellipse at 50% 26%, #ffaeca 3%, #d58fce 46%, #8062a9 100%);
 }
-.stage::after {
+.avatarpanel::after {
   content: "";
   position: absolute;
   inset: 70% 0 0;
@@ -167,7 +167,7 @@ h1 span { color: var(--pink); margin-left: .035em; }
   z-index: 2;
   right: 9px;
   bottom: 9px;
-  width: clamp(83px, 23cqw, 124px);
+  width: clamp(83px, 23%, 124px);
   aspect-ratio: 4 / 3;
   border: 2px solid #fffadf;
   border-radius: 13px;
@@ -175,8 +175,9 @@ h1 span { color: var(--pink); margin-left: .035em; }
   background: #3b2548;
   box-shadow: 0 4px 16px #30184070;
 }
+.preview:not([data-live]) { display: none; }
 .preview video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-.preview span {
+.previewlabel {
   position: absolute;
   top: 4px;
   left: 4px;
@@ -189,6 +190,7 @@ h1 span { color: var(--pink); margin-left: .035em; }
   padding: 3px 5px;
   background: #321d44df;
 }
+.previewstatus { display: none; }
 .preview i { width: 5px; height: 5px; background: #a5edcb; }
 .controls { display: grid; gap: 12px; padding: 13px; min-height: 91px; }
 .status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; margin: 0 0 4px; }
@@ -248,7 +250,49 @@ footer { padding: 9px 0 max(17px, env(safe-area-inset-bottom)); color: var(--mut
   20%, 62% { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--float-x), -66px) scale(1.15); }
 }
-.stage:fullscreen { width: 100%; height: 100%; }
+.stage:is(:fullscreen, [data-expanded]) {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  background: #20132b;
+}
+.stage[data-expanded] { position: fixed; inset: 0; z-index: 10; height: 100dvh; }
+html:has(.stage[data-expanded]) { overflow: hidden; }
+.stage:is(:fullscreen, [data-expanded]) .avatarpanel { aspect-ratio: auto; min-height: 0; }
+.stage:is(:fullscreen, [data-expanded]) .view {
+  max-width: 54dvh;
+  margin-inline: auto;
+}
+.stage:is(:fullscreen, [data-expanded]) .stagecontrols {
+  top: max(9px, env(safe-area-inset-top));
+  left: max(9px, env(safe-area-inset-left));
+  right: max(9px, env(safe-area-inset-right));
+}
+.stage:is(:fullscreen, [data-expanded]) .preview {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #20132b;
+}
+.stage:is(:fullscreen, [data-expanded]) .previewlabel { top: 10px; left: 10px; }
+.stage:is(:fullscreen, [data-expanded]) .preview video { position: absolute; inset: 0; }
+.preview:not([data-live]) :is(video, .previewlabel) { visibility: hidden; }
+.stage:is(:fullscreen, [data-expanded]) .preview:not([data-live]) .previewstatus {
+  display: block;
+  margin: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+@media (orientation: landscape) {
+  .stage:is(:fullscreen, [data-expanded]) .preview video { object-fit: contain; }
+}
 @media (prefers-reduced-motion: reduce) {
   .reaction[data-active] .shout, .reaction[data-active] .burst { animation: none; }
 }

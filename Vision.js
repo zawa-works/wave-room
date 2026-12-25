@@ -211,9 +211,9 @@ window.WaveVision = (() => {
           notify('disconnected');
         }));
         video.srcObject = stream;
+        notify('loading');
         await video.play();
         if (!session.active) return;
-        notify('loading');
         await prepare(session, canUseWorker);
         if (!session.active) return;
         notify('ready');
