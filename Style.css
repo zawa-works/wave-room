@@ -220,9 +220,10 @@ footer { padding: 9px 0 max(17px, env(safe-area-inset-bottom)); color: var(--mut
 .reaction[data-active] { visibility: visible; }
 .shout {
   margin-top: 22%;
-  font-size: clamp(36px, 11cqw, 98px);
+  font-size: clamp(48px, 20.5cqw, 88px);
   font-weight: 900;
   letter-spacing: -.11em;
+  white-space: nowrap;
   color: #a01956;
   -webkit-text-stroke: 6px #fff9f2;
   paint-order: stroke fill;

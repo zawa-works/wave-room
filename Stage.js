@@ -51,10 +51,14 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     if (!request && visible && !document.hidden) request = requestAnimationFrame(draw);
   }
 
-  function placeAvatar(person, close) {
+  function portraitLift() {
+    return camera.aspect < .8 ? .18 : 0;
+  }
+
+  function placeAvatar(person, portrait) {
     const { angle, radius, group, index, headY, height } = person;
-    const distance = radius * (close ? (index === 0 || index === 3 ? .68 : .67) : 1);
-    group.position.set(Math.sin(angle) * distance, eyeLevel - headY + height, -Math.cos(angle) * distance);
+    const distance = radius * (portrait ? (index === 0 || index === 3 ? 1.55 : 1.35) : 1);
+    group.position.set(Math.sin(angle) * distance, eyeLevel - headY + height + portraitLift(), -Math.cos(angle) * distance);
   }
 
   function resizeView() {
@@ -63,13 +67,14 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     if (!width || !height) return;
     camera.aspect = width / height;
     const close = camera.aspect < 1.36;
-    const horizontalFov = (close ? 109 : 99) * radians;
+    const portrait = camera.aspect < .8;
+    const horizontalFov = (portrait ? 94 : close ? 109 : 99) * radians;
     camera.fov = 2 * Math.atan(Math.tan(horizontalFov / 2) / camera.aspect) / radians;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, close ? 1.4 : 1.6));
     renderer.setSize(width, height, false);
     lineup.forEach((person) => {
-      placeAvatar(person, close);
+      placeAvatar(person, portrait);
       person.group.updateMatrixWorld(true);
       person.model.springBoneManager?.reset();
     });
@@ -98,7 +103,7 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     if (bones.chest) bones.chest.rotation.x = .015 * Math.sin(phase) * motion + .10 * reaction;
     if (bones.spine) bones.spine.rotation.z = (.015 * Math.sin(phase) + reaction * .03 * pulse) * motion;
     group.position.y = eyeLevel - person.headY + person.height +
-      motion * (.005 * Math.sin(phase) + .042 * reaction * Math.abs(pulse));
+      portraitLift() + motion * (.005 * Math.sin(phase) + .042 * reaction * Math.abs(pulse));
     for (const hand of arm) {
       const lift = reaction * (hand.side === lead ? 1 : .76);
       aim(hand.upper, hand.upperDirection, group.quaternion,
@@ -207,7 +212,7 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     group.add(model.scene);
     group.rotation.y = -angle;
     const person = { ...config, index, angle, group, model, bones, arm, headY };
-    placeAvatar(person, camera.aspect < 1.36);
+    placeAvatar(person, camera.aspect < .8);
     scene.add(group);
     group.updateMatrixWorld(true);
     model.springBoneManager?.reset();
