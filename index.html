@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7f2">
+  <title>モテモテ！ | Wave Room</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%2710%27 fill=%27%23ad2459%27/%3E%3Cpath d=%27M20 31S8 24 8 16c0-6 7-8 12-3 5-5 12-3 12 3 0 8-12 15-12 15Z%27 fill=%27white%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="Style.css?v=portrait">
+  <script defer src="Library.js"></script>
+  <script defer src="HandVision/Tracker.js"></script>
+  <script defer src="Vision.js?v=continuous"></script>
+  <script defer src="Stage.js?v=continuous"></script>
+  <script defer src="App.js?v=portrait"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="topinner">
+      <a class="brand" href="./index.html" aria-label="Wave Room ホーム">
+        <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27S4 20 4 12.6C4 5.5 12 4 16 9c4-5 12-3.5 12 3.6C28 20 16 27 16 27Z" fill="currentColor"/><path d="M9 15h4l2-4 2.3 8 1.7-4h4" fill="none" stroke="#ad2459" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Wave Room</span>
+      </a>
+      <button id="sound" class="sound" type="button" aria-pressed="false" aria-label="歓声の音声">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="soundwaves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="soundoff" d="m16 10 4 4m0-4-4 4"/></svg>
+        <span id="soundtext">音声を有効にする</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">モテモテ<span>！</span></h1>
+      <p>手を見せると、目の前の4人が歓声で応えてくれます。</p>
+    </section>
+    <section class="experience" aria-label="アバター体験">
+      <div id="stage" class="stage">
+        <svg class="scenery" viewBox="0 0 1000 530" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="arch" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff5fc" stop-opacity=".84"/><stop offset="1" stop-color="#efddff" stop-opacity=".08"/></linearGradient>
+            <linearGradient id="ray" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#ffb7df" stop-opacity="0"/></linearGradient>
+            <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".30"/></pattern>
+            <radialGradient id="halo"><stop stop-color="#ffe8ec" stop-opacity=".85"/><stop offset="1" stop-color="#ffe8ec" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="1000" height="530" fill="url(#dots)"/>
+          <ellipse cx="500" cy="205" rx="345" ry="245" fill="url(#halo)"/>
+          <path d="M0 0h165l365 530H410ZM835 0h165L594 530H469Z" fill="url(#ray)"/>
+          <g fill="none" stroke="url(#arch)">
+            <path d="M197 540V303a303 303 0 1 1 606 0v237" stroke-width="2"/>
+            <path d="M218 540V305a282 282 0 1 1 564 0v235" stroke-width="1"/>
+            <path d="M338 540V262a162 162 0 1 1 324 0v278" stroke-width="2"/>
+            <path d="M354 540V262a146 146 0 1 1 292 0v278" stroke-width="1"/>
+          </g>
+          <g fill="#fff4fd" opacity=".85">
+            <path d="M129 112q2 17 19 19-17 2-19 19-2-17-19-19 17-2 19-19ZM861 144q2 14 16 16-14 2-16 16-2-14-16-16 14-2 16-16ZM540 68q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11ZM742 91q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11Z"/>
+            <circle cx="257" cy="88" r="4"/><circle cx="316" cy="151" r="2.5"/><circle cx="666" cy="69" r="3"/><circle cx="811" cy="108" r="3"/><circle cx="109" cy="233" r="3"/>
+          </g>
+        </svg>
+        <div id="view" class="view" tabindex="0" role="group" aria-label="アバターの視点" aria-describedby="lookhint"></div>
+        <div class="stagecontrols">
+          <span class="stagepill" id="cast"><i></i><span>アバター準備中</span></span>
+          <button type="button" class="stagepill square" id="fullscreen" aria-label="全画面表示" title="全画面表示">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+          </button>
+        </div>
+        <div class="reaction" id="reaction" aria-hidden="true">
+          <span class="burst burstleft">♥</span><span class="burst burstright">✦</span>
+          <span class="shout">キャーッ！</span>
+          <span class="burst burstlow">♥</span>
+        </div>
+        <div class="viewhint" id="lookhint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-12-4-4 4 4 4m8-8 4 4-4 4"/></svg>
+          ドラッグ・矢印キーで見回す
+        </div>
+        <div class="preview" id="preview" hidden>
+          <video id="video" autoplay muted playsinline aria-label="カメラのプレビュー"></video>
+          <span><i></i>カメラ</span>
+        </div>
+        <p class="stageerror" id="stageerror" role="status" hidden></p>
+      </div>
+      <div class="controls">
+        <div class="instructions">
+          <p class="status" id="status" role="status" data-mode="off"><i></i><span>カメラはオフ</span></p>
+          <p class="hint" id="hint">カメラに手を見せてください。</p>
+        </div>
+        <div class="buttons">
+          <button class="button secondary" id="demo" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 6.4 3.6 9.5 10 10-6.4.5-9.5 3.6-10 10-.5-6.4-3.6-9.5-10-10C8.4 11.5 11.5 8.4 12 2Z"/></svg>
+            歓声を試す
+          </button>
+          <button class="button primary" id="camera" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/></svg>
+            <span id="cameratext">カメラを起動</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>カメラ映像は端末内で処理されます。</footer>
+</body>
+</html>
