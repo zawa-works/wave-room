@@ -6,10 +6,10 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     Scene, Vector3, VRMLoaderPlugin, VRMUtils, WebGLRenderer
   } = Street3D;
   const cast = [
-    { file: 'ShortHair', angle: -25, radius: .92, height: -.035, lead: 'right' },
-    { file: 'SoftHair', angle: -8, radius: 1.05, height: .055, lead: 'left' },
-    { file: 'College', angle: 8, radius: 1.08, height: .065, lead: 'right' },
-    { file: 'Onesan', angle: 25, radius: .94, height: -.045, lead: 'left' }
+    { file: 'ShortHair', angle: -27, radius: .76, height: -.035, lead: 'right' },
+    { file: 'SoftHair', angle: -9, radius: .88, height: .055, lead: 'left' },
+    { file: 'College', angle: 9, radius: .90, height: .065, lead: 'right' },
+    { file: 'Onesan', angle: 27, radius: .78, height: -.045, lead: 'left' }
   ];
   const radians = Math.PI / 180;
   const interval = 1000 / 30;
@@ -59,7 +59,7 @@ window.createWaveStage = function createWaveStage(view, onCount) {
     const verticalFov = 2 * Math.atan(Math.tan(41 * radians) / camera.aspect) / radians;
     camera.fov = Math.max(55, verticalFov);
     // Shift the framing upward without tilting the camera or changing the models' proportions.
-    const frameOffset = Math.min(.32, Math.max(.12, .38 - .13 * camera.aspect));
+    const frameOffset = Math.min(.32, Math.max(.12, .37 - .14 * camera.aspect));
     camera.setViewOffset(width, height, 0, height * frameOffset, width, height);
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, camera.aspect < 1.36 ? 1.4 : 1.6));
     renderer.setSize(width, height, false);
